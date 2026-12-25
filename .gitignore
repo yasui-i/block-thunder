@@ -1,0 +1,21 @@
+.gradle/
+.idea/
+.ruff_cache/
+build/
+run/
+.study/
+local-assets/
+local-art/
+__pycache__/
+
+# Local test notes, samples, and imported artwork.
+/README-dev.md
+/docs/*
+!/docs/release/
+/logo-assets/*
+!/logo-assets/block-thunder-banner.png
+/src/main/resources/block_thunder_logo.png
+/src/main/resources/assets/block_thunder/textures/item/
+/src/main/resources/assets/block_thunder/textures/gui/drop_tank.png
+/src/main/resources/assets/block_thunder/textures/jet/j10c_serial.png
+/tools/audio/flight-music.py

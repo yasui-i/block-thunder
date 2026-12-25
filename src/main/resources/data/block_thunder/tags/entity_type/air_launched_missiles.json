@@ -1,0 +1,101 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "dragonrise_reforge:aim120",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:agm65",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:aim9",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:pl_12",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:pl_15",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:r_77",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:pl_10",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:r_73",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:kd_88a",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:kh_29",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:agm_65",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:kh_39",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:aim_120_tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:mica_em_tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:aim_9x_tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:closemissile_1tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:closemissile_2tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:farmissile_1tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:farmissile_2tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:medium_aim_missile_2tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:agm_1tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:agm_2tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:agm_3tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:agm_4tanshe",
+      "required": false
+    }
+  ]
+}

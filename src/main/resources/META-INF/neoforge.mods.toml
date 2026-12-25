@@ -1,0 +1,35 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="See ASSETS.md for imported model and texture attribution"
+
+[[mods]]
+modId="block_thunder"
+version="${modVersion}"
+displayName="${modName}"
+logoFile="block_thunder_logo.png"
+logoBlur=false
+description="Block Thunder brings flyable combat aircraft to Minecraft."
+
+[[dependencies.block_thunder]]
+modId="superbwarfare"
+type="required"
+versionRange="[0.8.9,)"
+ordering="AFTER"
+side="BOTH"
+
+[[mixins]]
+config="block_thunder.mixins.json"
+
+[[dependencies.block_thunder]]
+modId="neoforge"
+type="required"
+versionRange="[21.1.248,21.2)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.block_thunder]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1,1.21.2)"
+ordering="NONE"
+side="BOTH"

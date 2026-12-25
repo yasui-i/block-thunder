@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "#superbwarfare:aa_missile",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:antiairmissiletanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:portableantiairmissiletanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:portableantiairmissiletanshe_2",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:portableantiairsystemmissiletanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:portableantimissilemissiletanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:ciws_missiletanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:missileturret_missiletanshe",
+      "required": false
+    }
+  ]
+}

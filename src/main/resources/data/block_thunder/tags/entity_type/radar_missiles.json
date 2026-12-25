@@ -1,0 +1,51 @@
+{
+  "replace": false,
+  "values": [
+    "#block_thunder:surface_missiles",
+    "#block_thunder:air_launched_missiles",
+    {
+      "id": "#mianbaos_modernwarfare:missile",
+      "required": false
+    },
+    {
+      "id": "dragonrise_reforge:anti_top_wire_guide_missile",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:javelin_missile",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:wire_guide_missile",
+      "required": false
+    },
+    {
+      "id": "superbwarfare:ru_3m14_missile",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:antiradiationmissiletanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:opticalguidedmissiletanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:antitankmissile_7tanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:groundnuclearcruisemissiletanshe",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:ballistic_missile_entity",
+      "required": false
+    },
+    {
+      "id": "mianbaos_modernwarfare:rocket_visual_guided_tanshe",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+
+group = 'net.block_thunder'
+version = '1.0.0'
+base.archivesName = project.name
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    // 21.1.248 API is available offline. Override for a different 21.1 build.
+    version = providers.gradleProperty('neoVersion').getOrElse('21.1.248')
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        block_thunder { sourceSet sourceSets.main }
+    }
+}
+
+// Link against the supplied OBB and container APIs. No Superb Warfare code goes into Block Thunder.
+def sbwPath = providers.gradleProperty("superbWarfareJar").orElse(
+    providers.fileContents(layout.projectDirectory.file(".study/superbwarfare.path")).asText.map { it.trim() })
+dependencies {
+    compileOnly files(sbwPath)
+}
+
+def importedModels = layout.projectDirectory.dir('local-assets')
+sourceSets.main.resources.srcDir(importedModels)
+tasks.named('processResources') {
+    inputs.property('modVersion', project.version)
+    inputs.property('modName', project.name)
+    filesMatching('META-INF/neoforge.mods.toml') { expand(modVersion: project.version, modName: project.name) }
+    doFirst {
+        def root=importedModels.dir('assets/block_thunder').asFile
+        if (!['j16','j10c','j15t','f16c','su30sm2','f15ex','typhoon','rafale'].every {
+                importedModels.file("assets/superbwarfare/textures/vehicle_icon/container/${it}.png").asFile.exists()
+            } || !['mica_em','mica_ir','aim120c5','iris_t','typhoon','rafale','pl12a','pl8b','pl10','j16_paint','j10c_paint','j15t_paint'].every {
+                new File(root, "models/jet/${it}.json").isFile() && new File(root, "textures/jet/${it}.png").isFile() &&
+                    (!it.endsWith('_paint') || new File(root, "textures/jet/${it}_inside.png").isFile())
+            } || !['textures/gui/euro_text.png','textures/gui/radar_modes.png','textures/jet/hud_combiner.png','textures/jet/hud_frame.png','textures/jet/typhoon_inside.png','textures/jet/rafale_inside.png','gear_clips/typhoon.json','gear_clips/rafale.json','models/jet/f15ex.json','textures/jet/f15ex.png','textures/jet/f15ex_inside.png','gear_clips/f15ex.json',
+              'sounds/wt_canopy_eject_1.ogg','sounds/wt_pilot_seat_eject_1.ogg','sounds/wt_parachute_open_1.ogg',
+              'sounds/wt_betty_vws_attack_air.ogg','sounds/wt_betty_vws_attack_sam.ogg',
+              'models/jet/aim9x.json','models/jet/aim120d.json','models/jet/r77_1.json','models/jet/r74m2.json',
+              'textures/jet/aim9x.png','textures/jet/aim120d.png','textures/jet/r77_1.png','textures/jet/r74m2.png',
+              'models/jet/su30sm2.json','textures/jet/su30sm2.png','textures/jet/su30sm2_inside.png',
+              'sounds/wt_rita_vws_attack_air.ogg','sounds/wt_rita_vws_attack_sam.ogg','gear_clips/j15t.json','models/jet/j15t.json','textures/jet/j15t.png','textures/jet/j15t_inside.png',
+              'gear_clips/j16.json','gear_clips/j10c.json','gear_clips/f16c.json',
+              'models/jet/f16c.json','textures/jet/f16c_inside.png','textures/jet/j10c_inside.png','textures/jet/j16_inside.png','textures/gui/stores.png','textures/gui/rails.png','textures/gui/replay.png','textures/gui/flight_text.png','textures/gui/loadout_text.png','textures/gui/rwr_dial.png','textures/gui/receiver_labels.png','sounds/incoming.ogg','sounds/wt_radar_lock.ogg','sounds/wt_contact_oneshot.ogg','sounds/wt_special_contact.ogg','sounds/wt_vws_attack_air.ogg','sounds/wt_vws_attack_sam.ogg','sounds/wt_vws_over_g.ogg','sounds/wt_obj_complete.ogg','sounds/wt_missile_explosion.ogg','sounds/wt_missile_pass_1.ogg','sounds/wt_missile_pass_2.ogg','sounds/wt_missile_pass_fast_1.ogg','sounds/wt_missile_pass_fast_2.ogg','sounds/wt_aircraft_explosion.ogg','sounds/wt_ground_crash.ogg','sounds/wt_belly_scrape.ogg','sounds/wt_touchdown.ogg','sounds/wt_wheel_roll.ogg','sounds/wt_flare_outside_1.ogg','sounds/wt_flare_inside_1.ogg','sounds/wt_flare_far_1.ogg','sounds/wt_chaff_outside_1.ogg','sounds/wt_chaff_far_1.ogg','sounds/wt_mixed_outside_1.ogg','sounds/wt_j16_engine_idle.ogg','sounds/wt_j16_engine_mid.ogg','sounds/wt_j16_engine_dry.ogg','sounds/wt_j16_engine_burner.ogg','sounds/wt_j16_first_close_1.ogg','sounds/wt_j16_interior_1.ogg','sounds/wt_pl8b_search.ogg','sounds/wt_pl8b_lock.ogg','sounds/wt_missile_start_light-003.ogg'].every { importedModels.file('assets/block_thunder/' + it).asFile.exists() } ||
+            !importedModels.file('assets/block_thunder/sounds.json').asFile.text.contains('"missile_launch"')) {
+            throw new GradleException('Aircraft assets are missing. Run tools/models/import-assets.py, tools/models/gear.py, tools/models/cockpit-textures.py, tools/audio/banks.py, tools/audio/flight-audio.py, tools/audio/ejection-audio.py, tools/ui/flight-text.py, tools/ui/loadout-text.py, tools/models/aircraft29.py, tools/models/store_models.py, tools/models/deltas.py and tools/audio/rita.py (rita and betty) with the supplied resources.')
+        }
+    }
+}
+configurations.configureEach {
+    resolutionStrategy.eachDependency { dependency ->
+        if (dependency.requested.group == 'net.neoforged' && dependency.requested.name == 'neoform-runtime') {
+            dependency.useVersion('2.0.24')
+        }
+    }
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+tasks.named('jar') {
+    includeEmptyDirs = false
+    from('ASSETS.md')
+    manifest {
+        attributes('Implementation-Title': project.name, 'Implementation-Version': project.version)
+    }
+}

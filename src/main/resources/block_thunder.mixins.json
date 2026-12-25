@@ -1,0 +1,33 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.block_thunder.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "world.PilotChunks",
+    "world.PilotTracking",
+    "world.FlightPosition",
+    "world.FlightTerrain",
+    "world.PilotTick",
+    "world.FlightTick",
+    "compat.SuperbProjectile",
+    "compat.LegacySuperbProjectile",
+    "world.AirframeCollision"
+  ],
+  "client": [
+    "compat.PilotLodRequests",
+    "render.CreativeInventory",
+    "render.CockpitCamera",
+    "input.PilotKeyboard",
+    "input.PilotKeys",
+    "input.PilotMouse",
+    "render.PilotDispatcher",
+    "render.YsmCockpit",
+    "audio.FlightSoundGain",
+    "audio.FlightSoundRefresh",
+    "audio.FlightMusicGain"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
